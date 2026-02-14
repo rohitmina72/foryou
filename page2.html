@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Love Message for Pari 💖</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    text-align: center;
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+
+h1 {
+    color: white;
+    margin-top: 50px;
+}
+
+/* Love message box */
+.love-message {
+    color: #fff;
+    font-size: 20px;
+    width: 85%;
+    max-width: 800px;
+    margin: 40px auto;
+    line-height: 1.8;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(255,0,100,0.6);
+    text-align: center;
+    min-height: 450px;
+    white-space: pre-line;
+    font-family: 'Segoe UI', sans-serif;
+    position: relative;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    color: red;
+    font-size: 24px;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-800px); opacity: 0; }
+}
+
+/* Confetti pieces */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background-color: pink;
+    opacity: 0.8;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10px) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* Typing cursor */
+#typed-text::after {
+    content: '|';
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+}
+</style>
+</head>
+<body onload="startHearts(); startConfetti(); playMusic(); typeMessage();">
+
+<h1>Happy Valentine’s Day, Pari 💖</h1>
+
+<div class="love-message" id="typed-text"></div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav" type="audio/wav">
+</audio>
+
+<script>
+/* Floating Hearts */
+function startHearts() {
+    setInterval(function() {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 5000);
+    }, 300);
+}
+
+/* Confetti */
+function startConfetti() {
+    setInterval(function() {
+        let confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor = `hsl(${Math.random()*360}, 70%, 60%)`;
+        confetti.style.width = Math.random()*10+5 + "px";
+        confetti.style.height = Math.random()*10+5 + "px";
+        document.body.appendChild(confetti);
+        setTimeout(() => { confetti.remove(); }, 5000);
+    }, 200);
+}
+
+/* Background Music */
+function playMusic() {
+    let audio = document.getElementById("bgMusic");
+    if(audio){ audio.play(); }
+}
+
+/* Typing Animation */
+function typeMessage() {
+    const message = `Meri sweet Pari ❤️
+
+Mera pyara bacha, mera cutie, mera dumbo, meri jaan, meri happiness, meri sweetheart ❤️
+Aap meri ho aur mujhe bahut khushi hoti hai jab aap mere sath rahte ho 🌸
+Mujhe bahut acha lagta hai, me chahta hu aap aise mere pyar me dub jao jaise me aapke pyar me dubta hu 💕
+Me aapko bahut sara pyar karta hu aur chahata hu ki aap mujhe pyar karte raho ❤️
+My bestest place ho meri tumhare pass hona 🌟
+Chahe kitna bhi time apke pass rahu, sab kam lagta hai 😍
+Abhi aap mere se dur ho to baby abhi yahi me surprise de skta hu, baki aap aaoge tab… I hope you like it 💌
+
+I miss you sooo much, I miss your kisses and all, I miss everything 😘
+I miss you a lot today and always ❤️
+I love you sooo much meri jaan 💖
+
+Please be with me forever, meri zindagi 🌹`;
+
+    let i = 0;
+    let textBox = document.getElementById("typed-text");
+
+    function type() {
+        if (i < message.length) {
+            textBox.innerHTML += message.charAt(i);
+            i++;
+            setTimeout(type, 50);
+        }
+    }
+    type();
+}
+</script>
+
+</body>
+</html>

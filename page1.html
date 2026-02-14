@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Shayari for Pari 💖</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    text-align: center;
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+
+/* Titles */
+h1 {
+    color: white;
+    margin-top: 50px;
+}
+
+/* Shayari box */
+.shayari {
+    color: #fff;
+    font-size: 22px;
+    margin: 30px auto;
+    width: 80%;
+    line-height: 1.6;
+}
+
+/* Buttons */
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    background-color: #ff3366;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255,0,100,0.6);
+    transition: 0.3s;
+    margin: 20px;
+    position: relative;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* Container for question buttons */
+#question {
+    margin-top: 40px;
+}
+
+/* No button special style */
+#noBtn {
+    position: absolute;
+}
+</style>
+</head>
+<body onload="startHearts(); startConfetti(); playMusic();">
+
+<h1>FOR YOU MY LOVE 🌸</h1>
+
+<div class="shayari">
+"Har subah teri muskaan se roshan ho, <br>
+Har raat tere khwabon se mehka ho. <br>
+Rohit ki duniya me tu hi hai Pari, <br>
+Meri mohabbat kabhi na kam ho." 💕
+</div>
+
+<div id="question">
+    <h2>Will you be my Valentine? 💖</h2>
+    <button id="yesBtn" onclick="goToPage2()">Yes ❤️</button>
+    <button id="noBtn">No 😢</button>
+</div>
+
+<script>
+// Yes button function
+function goToPage2() {
+    window.location.href = "page2.html";
+}
+
+// Move No button randomly on hover
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", function() {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 100) + 50;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    noBtn.style.position = "absolute";
+});
+
+// Floating hearts + confetti + music already from script.js
+</script>
+
+</body>
+</html>
